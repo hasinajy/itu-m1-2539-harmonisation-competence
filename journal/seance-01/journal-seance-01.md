@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 15:30 | 1 | implémentation de la partie 1 (liste.html) | serveur de validation w3c down (`503`) et blocage `ERR_PNPM_IGNORED_BUILDS` sur `vnu-jar` | installation locale de `vnu-jar` via `pnpm` |
 | 16:15 | 2 | implémentation de la partie 2 (formulaire.html) | auncune | aucune |
-| 16:20 | 3 | implémentation de la partie 3 (bootstrap) |  | |
+| 16:20 | 3 | implémentation de la partie 3 (bootstrap) | avertissement vnu (absence de <h1> après avoir gardé le brand en <a>) | Passer le titre principal dans <main> en <h1> |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
