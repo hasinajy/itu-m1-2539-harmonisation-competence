@@ -70,15 +70,66 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+* **Partie / niveau** : Partie 3, Niveau 2 — Barre de navigation & sémantique d'en-tête (`<header>`, `<nav>`, `.navbar-brand`)
+* **Prompt envoyé** : Documentation de la consigne n° 1 (navbar responsive Bootstrap 5) et arbitrage sémantique (`<a>` vs `<h1>` pour la marque, maintien des attributs `aria-*`)
+* **Réponse retenue** : `<nav class="navbar navbar-expand-lg bg-body-tertiary">` avec `container-fluid`, `.navbar-brand` en `<a>`, attributs `aria-*`, et `<h1>` réservé au titre principal dans `<main>`
+* **Réponse rejetée ou modifiée** : Garder `<h1>` autour du nom de marque dans `<header>` ; omettre les attributs `aria-*` dans la version finale
+* **Vérification effectuée** : Relecture des liens actifs (`active` / `aria-current="page"`) et contrôle avec `vnu` (avertissement d'absence de `<h1>` signalé sur `liste.html`)
+* **Apprentissage** : Séparer la sémantique documentaire (`<header>`, `<nav>`, `<h1>` de page) de la présentation Bootstrap (`.navbar-brand` en `<a>`)
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+* **Partie / niveau** : Partie 3, Niveau 2 — Mise en page principale (`<main>`, conteneur et marges)
+* **Prompt envoyé** : Documentation de la consigne n° 2 (mise en page centrée et marges verticales cohérentes) et application sur la liste d'équipements
+* **Réponse retenue** : `<main class="container my-4">` avec `mb-3` sur le titre de section pour aligner la largeur et l'espacement entre les pages
+* **Réponse rejetée ou modifiée** : Utiliser `container-fluid` dans `<main>` (réservé à la barre pleine largeur)
+* **Vérification effectuée** : Vérification visuelle du centrage et de l'espacement vertical autour du tableau
+* **Apprentissage** : `container` borne et centre le contenu utile alors que `my-*` / `mb-*` stabilise le rythme vertical
+
+### Échange n° 4
+
+* **Partie / niveau** : Partie 3, Niveau 2 — Tableau & pastilles d'état (`table`, `badge`, `text-bg-*`)
+* **Prompt envoyé** : Documentation de la consigne n° 3 (tableau rayé, effet de survol et pastilles colorées vert/orange/rouge)
+* **Réponse retenue** : `table table-striped table-hover`, en-têtes `scope="col"`, et pastilles `.badge.text-bg-success` / `text-bg-warning` / `text-bg-danger`
+* **Réponse rejetée ou modifiée** : Laisser les libellés d'état sans repère visuel de statut
+* **Vérification effectuée** : Contrôle de la correspondance couleur/état sur chaque ligne (`VP-001` à `CAM-004`)
+* **Apprentissage** : Associer `scope="col"` pour l'accessibilité des tableaux et `text-bg-*` pour le contraste automatique des pastilles
+
+### Échange n° 5
+
+* **Partie / niveau** : Partie 3, Niveau 2 — Actions de ligne (`btn`, `btn-outline-primary`, `btn-sm`)
+* **Prompt envoyé** : Documentation de la consigne n° 4 (bouton d'action « Voir » compact à contour bleu)
+* **Réponse retenue** : `<a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a>`
+* **Réponse rejetée ou modifiée** : Remplacer le lien par un bouton plein lourd dans chaque ligne
+* **Vérification effectuée** : Vérification de la compacité des lignes du tableau
+* **Apprentissage** : Les classes `.btn` s'appliquent aussi aux liens de navigation tout en gardant un contour discret (`btn-outline-*`)
+
+### Échange n° 6
+
+* **Partie / niveau** : Partie 3, Niveau 2 — Formulaire responsive & bouton principal (`form-control`, `form-select`, `row`/`col-md-6`, `btn-primary`)
+* **Prompt envoyé** : Documentation des consignes n° 5 et n° 6 (champs stylés Bootstrap, dates côte à côte dès `md` et bouton plein « Enregistrer le prêt »)
+* **Réponse retenue** : `.form-label`, `.form-control`, `.form-select`, grille `.row.g-3.mb-3` avec `.col-md-6` pour les dates, et `button.btn.btn-primary`
+* **Réponse rejetée ou modifiée** : Dupliquer le bouton de soumission (déjà intégré au formulaire)
+* **Vérification effectuée** : Vérification du passage côte à côte à partir du point de rupture `md` et du maintien de `type="submit"`
+* **Apprentissage** : Combiner grille responsive (`col-md-6`) et classes de formulaire Bootstrap sans perdre les associations `for`/`id`
+
+### Échange n° 7
+
+* **Partie / niveau** : Partie 3, Niveau 2 — Pied de page (`<footer>`, utilitaires d'alignement et bordure)
+* **Prompt envoyé** : Documentation de la consigne n° 7 (pied de page centré, discret et séparé du contenu principal)
+* **Réponse retenue** : `<footer class="border-top py-3 mt-4 text-center text-body-secondary">` avec `.container` interne et `p.mb-0`
+* **Réponse rejetée ou modifiée** : Utiliser `<nav>` pour la mention de copyright
+* **Vérification effectuée** : Alignement horizontal avec `<main class="container">` et séparation nette du contenu
+* **Apprentissage** : `border-top` et `text-body-secondary` suffisent pour démarquer discrètement la clôture de page
+
+### Échange n° 8
+
+* **Partie / niveau** : Partie 3, Niveau 2 — Validation HTML (`vnu`), hiérarchie des titres et journal de séance
+* **Prompt envoyé** : Documentation du débogage `vnu` (absence de `<h1>`), du rôle des balises sémantiques, de la mise à jour du journal et de la pertinence de `<nav>` dans `<header>`
+* **Réponse retenue** : Promouvoir le titre principal dans `<main>` en `<h1>`, conserver `<nav>` comme repère de navigation principal, et corriger l'alignement `aria-current="page"` avec `.active`
+* **Réponse rejetée ou modifiée** : Première proposition de ligne de journal avec mauvais en-têtes de colonnes ; considérer `<nav>` comme un simple conteneur décoratif
+* **Vérification effectuée** : Recadrage du tableau selon les colonnes `Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée`
+* **Apprentissage** : Les avertissements de validation révèlent souvent un déséquilibre de hiérarchie (`<h1>` absent) plutôt qu'une erreur de balise `<header>`
 
 ---
 
