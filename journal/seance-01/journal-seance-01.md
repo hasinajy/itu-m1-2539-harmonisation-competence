@@ -33,8 +33,8 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:30 | 1 | implémentation de la partie 1 (liste.html) | serveur de validation w3c down (`503`) et blocage `ERR_PNPM_IGNORED_BUILDS` sur `vnu-jar` | installation locale de `vnu-jar` via `pnpm` |
-| | 2 | | | |
-| | 3 | | | |
+| 16:15 | 2 | implémentation de la partie 2 (formulaire.html) | auncune | aucune |
+| 16:20 | 3 | implémentation de la partie 3 (bootstrap) |  | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -47,7 +47,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : L'attribut id est utilisé côté client (HTML, CSS, JavaScript) pour identifier un élément de manière unique dans la page. L'attribut name est utilisé côté serveur lors de l'envoi du formulaire : c'est lui qui définit la clé envoyée dans la requête HTTP, et donc c'est name qui servira à PHP pour récupérer la valeur.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 

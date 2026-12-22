@@ -38,16 +38,16 @@
     </nav>
   </header>
 
-  <main>
-    <h2>Équipements</h2>
+  <main class="container my-4">
+    <h2 class="mb-3">Équipements</h2>
 
-    <table>
+    <table class="table table-striped table-hover">
       <thead>
         <tr>
-          <th>Référence</th>
-          <th>Désignation</th>
-          <th>État</th>
-          <th>Action</th>
+          <th scope="col">Référence</th>
+          <th scope="col">Désignation</th>
+          <th scope="col">État</th>
+          <th scope="col">Action</th>
         </tr>
       </thead>
 
@@ -55,26 +55,26 @@
         <tr>
           <td>VP-001</td>
           <td>Vidéoprojecteur</td>
-          <td>Disponible</td>
-          <td><a href="detail.html">Voir</a></td>
+          <td><span class="badge text-bg-success">Disponible</span></td>
+          <td><a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a></td>
         </tr>
         <tr>
           <td>PC-002</td>
           <td>Ordinateur portable</td>
-          <td>Prêté</td>
-          <td><a href="detail.html">Voir</a></td>
+          <td><span class="badge text-bg-warning">Prêté</span></td>
+          <td><a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a></td>
         </tr>
         <tr>
           <td>TAB-003</td>
           <td>Tablette graphique</td>
-          <td>Disponible</td>
-          <td><a href="detail.html">Voir</a></td>
+          <td><span class="badge text-bg-success">Disponible</span></td>
+          <td><a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a></td>
         </tr>
         <tr>
           <td>CAM-004</td>
           <td>Caméra HD</td>
-          <td>En panne</td>
-          <td><a href="detail.html">Voir</a></td>
+          <td><span class="badge text-bg-danger">En panne</span></td>
+          <td><a class="btn btn-outline-primary btn-sm" href="detail.html">Voir</a></td>
         </tr>
       </tbody>
     </table>
