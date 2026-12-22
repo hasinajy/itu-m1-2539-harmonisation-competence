@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 15:30 | 1 | | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
