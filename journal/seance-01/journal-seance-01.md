@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 15:30 | 1 | | | |
+| 15:30 | 1 | implémentation de la partie 1 (liste.html) | serveur de validation w3c down (`503`) et blocage `ERR_PNPM_IGNORED_BUILDS` sur `vnu-jar` | installation locale de `vnu-jar` via `pnpm` |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : Cette balise force les navigateurs mobiles à utiliser la largeur CSS réelle de l'appareil (au lieu de simuler un écran d'ordinateur d'environ 980 px et de dézoomer), afin que le texte reste lisible et que le CSS responsive fonctionne correctement.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
@@ -60,14 +60,13 @@ Une ligne par étape, remplie pendant le travail.
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
 ### Échange n° 1
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+* **Partie / niveau** : Partie 1, Niveau 1
+* **Essai seul avant le prompt** (durée, résultat) : ~10 min — test du validateur W3C en ligne (`503 Service Unavailable`), puis ajout de `vnu-jar@26.12.17` avec `pnpm` bloqué par `ERR_PNPM_IGNORED_BUILDS`
+* **Prompt envoyé** : « Error: ERR_PNPM_IGNORED_BUILDS ... Ignored build scripts: vnu-jar@26.12.17 »
+* **Réponse retenue** (résumé) : Autoriser le script post-installation de `vnu-jar` via `pnpm approve-builds` (ou `pnpm.onlyBuiltDependencies` dans `package.json`), relancer `pnpm rebuild vnu-jar`, puis exécuter `pnpm exec vnu --format text liste.html`
+* **Réponse rejetée ou modifiée**, avec la raison : Aucune rejetée ; l'option `pnpm.onlyBuiltDependencies` est préférée à l'invite interactive uniquement si le dépôt est partagé ou automatisé (CI)
+* **Vérification effectuée** : Vérification de la sortie `pnpm exec vnu --format text liste.html` (et contrôle de `java -version` si un runtime Java 17+ est déjà présent)
+* **Apprentissage** : Avec pnpm, les scripts `postinstall` des paquets comme `vnu-jar` sont bloqués par défaut et doivent être explicitement approuvés pour préparer l'exécution hors ligne.
 
 ### Échange n° 2
 
