@@ -12,43 +12,74 @@
 
 <body>
   <header>
-    <h1>Prêt de matériel</h1>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" aria-label="Navigation principale">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">Prêt de matériel</a>
 
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="liste.html">Équipements</a>
-      <a href="formulaire.html">Nouveau prêt</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Basculer la navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="index.html">Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="liste.html">Équipements</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="formulaire.html">Nouveau prêt</a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <h2>Nouveau prêt</h2>
+  <main class="container my-4">
+    <h2 class="mb-3">Nouveau prêt</h2>
     <form action="#" method="post">
 
-      <label for="emprunteur">Nom de l'emprunteur</label>
-      <input type="text" id="emprunteur" name="emprunteur" required>
+      <div class="mb-3">
+        <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
+        <input type="text" class="form-control" id="emprunteur" name="emprunteur" required>
+      </div>
 
-      <label for="email">E-mail</label>
-      <input type="email" id="email" name="email" required>
+      <div class="mb-3">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+      </div>
 
-      <label for="equipement">Équipement</label>
-      <select id="equipement" name="equipement">
-        <option value="VP-001">Vidéoprojecteur</option>
-        <option value="PC-002">Ordinateur portable</option>
-        <option value="TAB-003">Tablette graphique</option>
-        <option value="CAM-004">Caméra HD</option>
-      </select>
+      <div class="mb-3">
+        <label for="equipement" class="form-label">Équipement</label>
+        <select class="form-select" id="equipement" name="equipement">
+          <option value="VP-001">Vidéoprojecteur</option>
+          <option value="PC-002">Ordinateur portable</option>
+          <option value="TAB-003">Tablette graphique</option>
+          <option value="CAM-004">Caméra HD</option>
+        </select>
+      </div>
 
-      <label for="date_sortie">Date de sortie</label>
-      <input type="date" id="date_sortie" name="date_sortie" required>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="date_sortie" class="form-label">Date de sortie</label>
+          <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
+        </div>
 
-      <label for="date_retour">Retour prévu</label>
-      <input type="date" id="date_retour" name="date_retour" required>
+        <div class="col-md-6">
+          <label for="date_retour" class="form-label">Retour prévu</label>
+          <input type="date" class="form-control" id="date_retour" name="date_retour" required>
+        </div>
+      </div>
 
-      <label for="remarques">Remarques</label>
-      <textarea id="remarques" name="remarques" rows="3"></textarea>
+      <div class="mb-3">
+        <label for="remarques" class="form-label">Remarques</label>
+        <textarea class="form-control" id="remarques" name="remarques" rows="3"></textarea>
+      </div>
 
-      <button type="submit">Enregistrer le prêt</button>
+      <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
     </form>
   </main>
 
